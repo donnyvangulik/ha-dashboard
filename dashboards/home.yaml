@@ -1,0 +1,163 @@
+title: Home
+views:
+  - title: Home
+    theme: My Dashboard Dark
+    path: home
+    type: sections
+    max_columns: 4
+
+    sections:
+      - type: grid
+        cards:
+
+          # Header chips
+          - type: custom:mushroom-chips-card
+            alignment: start
+            chips:
+              - type: entity
+                entity: sensor.people_home        # <-- REPLACE
+                icon: mdi:account-group
+                name: Thuis
+              - type: entity
+                entity: sensor.lights_on          # <-- REPLACE
+                icon: mdi:lightbulb-on
+                name: Lampen
+              - type: entity
+                entity: sensor.solar_power        # <-- REPLACE
+                icon: mdi:solar-power
+                name: Zonnepanelen
+              - type: entity
+                entity: sensor.net_power          # <-- REPLACE
+                icon: mdi:flash
+                name: Net
+
+          # Rooms row
+          - type: grid
+            columns: 4
+            square: false
+            cards:
+
+              # Woonkamer
+              - type: custom:mushroom-template-card
+                primary: Woonkamer
+                secondary: >
+                  {{ states('sensor.woonkamer_temperature') | round(0) }}° ·
+                  {{ states('sensor.woonkamer_humidity') | round(0) }}%
+                icon: mdi:sofa
+                entity: sensor.woonkamer_temperature   # <-- REPLACE
+                badge_icon: mdi:water-percent
+                layout: vertical
+                tap_action:
+                  action: more-info
+
+              # Keuken
+              - type: custom:mushroom-template-card
+                primary: Keuken
+                secondary: >
+                  {{ states('sensor.keuken_temperature') | round(0) }}° ·
+                  {{ states('sensor.keuken_humidity') | round(0) }}%
+                icon: mdi:chef-hat
+                entity: sensor.keuken_temperature      # <-- REPLACE
+                badge_icon: mdi:water-percent
+                layout: vertical
+                tap_action:
+                  action: more-info
+
+              # Kantoor
+              - type: custom:mushroom-template-card
+                primary: Kantoor
+                secondary: >
+                  {{ states('sensor.kantoor_temperature') | round(0) }}° ·
+                  {{ states('sensor.kantoor_humidity') | round(0) }}%
+                icon: mdi:desk
+                entity: sensor.kantoor_temperature     # <-- REPLACE
+                badge_icon: mdi:water-percent
+                layout: vertical
+                tap_action:
+                  action: more-info
+
+              # Tuin
+              - type: custom:mushroom-template-card
+                primary: Tuin
+                secondary: >
+                  {{ states('sensor.tuin_temperature') | round(0) }}° ·
+                  {{ states('sensor.tuin_humidity') | round(0) }}%
+                icon: mdi:flower
+                entity: sensor.tuin_temperature        # <-- REPLACE
+                badge_icon: mdi:water-percent
+                layout: vertical
+                tap_action:
+                  action: more-info
+
+          # Electricity price chart
+          - type: custom:apexcharts-card
+            header:
+              title: Stroomprijs
+              show: true
+              show_states: true
+            graph_span: 36h
+            span:
+              start: day
+            now:
+              show: true
+              color: var(--accent-color)
+            yaxis:
+              - min: 0
+                decimals: 3
+                opposite: false
+            series:
+              - entity: sensor.nordpool_price            # <-- REPLACE with your Nordpool/Tibber price entity
+                name: €/kWh
+                type: line
+                stroke_width: 3
+                show:
+                  in_header: raw
+                  legend_value: false
+                data_generator: |
+                  const data = [];
+                  if (entity && entity.attributes && entity.attributes.raw_today) {
+                    entity.attributes.raw_today.forEach((p) => {
+                      data.push([new Date(p.start).getTime(), p.value]);
+                    });
+                  }
+                  if (entity && entity.attributes && entity.attributes.raw_tomorrow) {
+                    entity.attributes.raw_tomorrow.forEach((p) => {
+                      data.push([new Date(p.start).getTime(), p.value]);
+                    });
+                  }
+                  return data;
+
+          # Bottom quick nav
+          - type: custom:mushroom-chips-card
+            alignment: center
+            chips:
+              - type: action
+                icon: mdi:shield-home
+                name: Alarm
+                tap_action:
+                  action: navigate
+                  navigation_path: /lovelace-security    # <-- update or remove
+              - type: action
+                icon: mdi:thermostat
+                name: Klimaat
+                tap_action:
+                  action: navigate
+                  navigation_path: /lovelace-climate     # <-- update or remove
+              - type: action
+                icon: mdi:car
+                name: Auto
+                tap_action:
+                  action: navigate
+                  navigation_path: /lovelace-car         # <-- update or remove
+              - type: action
+                icon: mdi:lightbulb-group
+                name: Lampen
+                tap_action:
+                  action: navigate
+                  navigation_path: /lovelace-lights      # <-- update or remove
+              - type: action
+                icon: mdi:flash
+                name: Energie
+                tap_action:
+                  action: navigate
+                  navigation_path: /lovelace-energy      # <-- update or remove

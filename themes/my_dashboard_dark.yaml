@@ -1,0 +1,17 @@
+My Dashboard Dark:
+  # Global
+  primary-color: "#8ab4f8"
+  accent-color: "#8ab4f8"
+  primary-background-color: "#1f1f1f"
+  secondary-background-color: "#242424"
+  card-background-color: "#2b2b2b"
+  primary-text-color: "#ffffff"
+  secondary-text-color: "#bdbdbd"
+  disabled-text-color: "#7a7a7a"
+  divider-color: "#3a3a3a"
+
+  # Mushrrom palette (optional)
+  mushroom-border-radius: 18px
+  mushroom-card-primary-font-size: 16px
+  mushroom-card-secondary-font-size: 12px
+  mushroom-icon-border-radius: 24px
